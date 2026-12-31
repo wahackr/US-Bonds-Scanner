@@ -59,6 +59,32 @@ python3 us_bonds_scanner.py upcoming
 python3 -m unittest discover -s tests -v
 ```
 
-## Agent skill
+## Agent skill — install it
 
-`.claude/skills/us-bonds-scanner/SKILL.md` — agents use the CLI instead of scraping the FiscalData website.
+The skill lives at `.claude/skills/us-bonds-scanner/SKILL.md`. There is no `pip install` or plugin install — cloning the repo is enough, because Claude Code discovers project skills automatically from `.claude/skills/<name>/SKILL.md`.
+
+### Tell an AI agent to install it (copy-paste prompt)
+
+```text
+Install the US Bonds Scanner skill from https://github.com/wahackr/US-Bonds-Scanner.git
+
+1. Clone the repo into a new directory and keep `.claude/skills/us-bonds-scanner/SKILL.md` and `us_bonds_scanner.py` intact.
+2. Verify it works: run `python3 -m unittest discover -s tests -v`, then `python3 us_bonds_scanner.py get 91282CET4`.
+3. Do not rewrite the script and do not scrape fiscaldata.treasury.gov HTML — use the skill's CLI and its verified FiscalData API endpoints.
+4. Then find bonds matching: [e.g. maturing between 2027-01-01 and 2027-06-01, Notes only, yield >= 3%].
+```
+
+### Manual install
+
+```bash
+git clone https://github.com/wahackr/US-Bonds-Scanner.git
+cd US-Bonds-Scanner
+python3 -m unittest discover -s tests -v        # verify tests pass
+python3 us_bonds_scanner.py get 91282CET4       # verify live API lookup
+```
+
+Then open Claude Code in that directory — the `us-bonds-scanner` skill is picked up automatically. No dependencies to install (Python stdlib only).
+
+### Use it in a different project
+
+Copy both `.claude/skills/us-bonds-scanner/` and `us_bonds_scanner.py` into that project's root. The skill tells the agent to run the CLI instead of scraping the FiscalData website.
